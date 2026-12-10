@@ -1,0 +1,31 @@
+/* =========================================================
+   CHECKOUT (address + payment pages)
+========================================================= */
+.checkout-page {
+  min-height: 80vh;
+  background: var(--clr-light);
+}
+
+/* Current step of the breadcrumb in pink (Bootstrap reads the colour from this variable on .breadcrumb) */
+.checkout-crumbs .breadcrumb { --bs-breadcrumb-item-active-color: var(--clr-secondary); }
+
+/* Saved address cards: the whole card is clickable; the chosen one gets a pink border */
+.checkout-address { cursor: pointer; }
+.checkout-address.is-selected { border-color: var(--clr-secondary); }
+
+.badge-discount.checkout-default-badge { font-size: 0.65rem; }
+
+/* Teal for good news: free shipping, secure payment, order placed */
+.checkout-good { color: var(--clr-primary); }
+
+/* ---------- Payment ---------- */
+.btn.checkout-pay-btn { font-size: clamp(0.95rem, 3.8vw, 1.1rem); }
+
+.checkout-item-meta { font-size: 0.75rem; }
+
+.checkout-total { font-size: clamp(1.15rem, 5vw, 1.5rem); }
+.checkout-total-value { color: var(--clr-secondary); }
+
+/* ---------- Order confirmed ---------- */
+.checkout-confirm { min-height: 80vh; }
+.checkout-confirm-row { min-height: 70vh; }

@@ -1,0 +1,413 @@
+/* ==========================================================================
+   HOME PAGE  (sections in src/components/home, all scoped under .hm)
+   Grids, spacing and type utilities come from Bootstrap classes; this file holds
+   the brand visuals Bootstrap has no class for. Tokens live in styles/theme.css.
+   ========================================================================== */
+
+.hm {
+  /* how far the collection rail hangs over the brand strip (about half its height) */
+  --cats-overlap: 34px;
+  background: #fff;
+  color: var(--cm-ink);
+}
+.hm [id] { scroll-margin-top: 130px; }
+.hm-section { padding: clamp(3.5rem, 2rem + 5vw, 6rem) 0; }
+
+/* ---------- Section heading (SectionHead.jsx) ---------- */
+.hm-head { margin-bottom: clamp(1.75rem, 1rem + 2vw, 2.75rem); }
+.hm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hm-eyebrow::before { content: ''; width: 28px; height: 2px; background: currentColor; }
+.hm-h2 { margin: 0; font-size: clamp(1.75rem, 1.1rem + 2.4vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.08; }
+.hm-sub { max-width: 36rem; margin: 0.85rem 0 0; font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem); line-height: 1.65; color: var(--cm-muted); }
+.hm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding-bottom: 2px;
+  border-bottom: 2px solid currentColor;
+  color: var(--cm-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+.hm-link:hover { gap: 0.6rem; color: var(--clr-secondary); }
+
+.on-dark .hm-eyebrow { color: var(--clr-primary); }
+.on-dark .hm-h2,
+.on-dark .hm-link { color: #fff; }
+.on-dark .hm-sub { color: rgba(255, 255, 255, 0.66); }
+.on-dark .hm-link:hover { color: var(--clr-primary); }
+
+/* ---------- Hero ---------- */
+.hm-hero {
+  padding-top: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+  background: radial-gradient(rgba(11, 11, 15, 0.07) 1.2px, transparent 1.2px) 0 0 / 22px 22px, var(--cm-cream);
+}
+.hm-hero-title { margin-bottom: 1.25rem; font-size: clamp(2.3rem, 1.2rem + 4vw, 4.15rem); line-height: 1.02; letter-spacing: -0.04em; }
+.hm-highlight {
+  padding: 0 0.06em;
+  color: var(--clr-secondary);
+  white-space: nowrap;
+  background: linear-gradient(transparent 64%, rgba(255, 193, 48, 0.6) 64% 90%, transparent 90%);
+}
+.hm-hero-lead { max-width: 33rem; font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem); line-height: 1.65; color: var(--cm-muted); }
+.hm-perks { max-width: 33rem; }
+.hm-perk-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--cm-ink);
+  border-radius: 12px;
+  background: var(--tint, #fff);
+}
+.hm-perk-title { font-size: 0.92rem; line-height: 1.25; }
+.hm-perk-text { font-size: 0.8rem; line-height: 1.35; color: var(--cm-muted); }
+
+.hm-hero-visual { position: relative; padding: 18px 18px 26px 0; }
+.hm-hero-frame {
+  aspect-ratio: 1484 / 1060;
+  overflow: hidden;
+  border: 2px solid var(--cm-ink);
+  border-radius: 24px;
+  background: #efe6d8;
+  box-shadow: 10px 10px 0 var(--cm-ink);
+}
+.hm-hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+.hm-sticker-price {
+  position: absolute;
+  top: 0;
+  left: -14px;
+  display: grid;
+  place-content: center;
+  width: 104px;
+  height: 104px;
+  border: 2px solid var(--cm-ink);
+  border-radius: 50%;
+  text-align: center;
+  transform: rotate(-10deg);
+  box-shadow: 3px 3px 0 var(--cm-ink);
+}
+.hm-sticker-price small { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.hm-sticker-price strong { font-size: 1.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.hm-sticker-tag {
+  position: absolute;
+  right: 36px;
+  bottom: 6px;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--cm-ink);
+  font-size: 0.85rem;
+  box-shadow: 3px 3px 0 var(--cm-ink);
+}
+
+/* Collection rail (CollectionRail.jsx): a fixed frame with a scrolling row inside, so the
+   border and shadow stay crisp while only the pills fade at the edge that has more */
+.hm-cats-wrap {
+  position: relative;
+  z-index: 3;
+  margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+  margin-bottom: calc(var(--cats-overlap) * -1);
+}
+.hm-cats {
+  overflow: hidden;
+  padding: 0.5rem;
+  border: 2px solid var(--cm-ink);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--cm-ink);
+}
+.hm-cats-scroll {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.hm-cats-scroll::-webkit-scrollbar { display: none; }
+.hm-cats-scroll.fade-start { --fade-start: 32px; }
+.hm-cats-scroll.fade-end { --fade-end: 32px; }
+.hm-cats-scroll:is(.fade-start, .fade-end) {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+}
+.hm-cat {
+  flex: 1 0 auto;
+  gap: 0.6rem;
+  padding: 0.3rem 1.1rem 0.3rem 0.3rem;
+  border: 1.5px solid var(--cm-line);
+  border-radius: 999px;
+  color: var(--cm-ink);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-decoration: none;
+  scroll-snap-align: start;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.hm-cat:hover { border-color: var(--cm-ink); background: var(--cm-ink) !important; color: #fff; }
+.hm-cat-thumb { width: 38px; height: 38px; flex-shrink: 0; overflow: hidden; background: var(--tint, var(--cm-paper)); }
+.hm-cat-thumb img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.65); mix-blend-mode: multiply; }
+
+/* ---------- Brand strip ---------- */
+.hm-brands { padding: calc(var(--cats-overlap) + 1.5rem) 0 1.5rem; }
+.hm-brands-label { font-size: 0.72rem; letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.6); }
+.hm-brands-label::after { content: ''; width: 36px; height: 1px; background: rgba(255, 255, 255, 0.35); }
+.hm-brand-list { overflow-x: auto; scrollbar-width: none; }
+.hm-brand-list::-webkit-scrollbar { display: none; }
+.hm-brand-list a {
+  display: block;
+  padding: 0.35rem 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.hm-brand-list a:hover { color: var(--clr-primary); }
+
+/* ---------- Intro numbers ---------- */
+.hm-intro-copy p { margin-bottom: 1rem; font-size: 1.02rem; line-height: 1.75; color: var(--cm-muted); }
+.hm-intro-copy p:last-child { margin-bottom: 0; }
+.hm-stats { overflow: hidden; border: 2px solid var(--cm-ink); border-radius: 20px; }
+.hm-stats > .hm-stat { padding: 1.4rem 1.5rem; border-left: 2px solid var(--cm-ink); background: var(--tint); }
+.hm-stats > .hm-stat:first-child { border-left: 0; }
+.hm-stat-value { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); line-height: 1; letter-spacing: -0.04em; }
+.hm-stat-label { margin-top: 0.45rem; font-size: 0.88rem; color: var(--cm-muted); }
+
+/* ---------- Shop by style ---------- */
+.hm-style {
+  border: 2px solid var(--cm-ink);
+  border-radius: 20px;
+  background: #fff;
+  overflow: hidden;
+  color: var(--cm-ink);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hm-style:hover { color: var(--cm-ink); transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--cm-ink); }
+.hm-style-media { aspect-ratio: 1 / 1; overflow: hidden; border-bottom: 2px solid var(--cm-ink); background: var(--tint, var(--cm-paper)); }
+.hm-style-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  transform: scale(1.08);
+  transition: transform 0.35s ease;
+}
+.hm-style:hover .hm-style-media img { transform: scale(1.16) rotate(-2deg); }
+.hm-style-title { font-size: 1.08rem; letter-spacing: -0.01em; }
+.hm-style-text { font-size: 0.86rem; line-height: 1.55; color: var(--cm-muted); }
+.hm-style-cta { font-size: 0.85rem; }
+.hm-style:hover .hm-style-cta { color: var(--clr-secondary); }
+
+/* ---------- Phone models ---------- */
+.hm-models { max-width: 980px; }
+/* Button variant="tint": --tint background, ink outline */
+.btn-tint {
+  --bs-btn-color: var(--cm-ink);
+  --bs-btn-bg: var(--tint, #fff);
+  --bs-btn-border-color: var(--cm-ink);
+  --bs-btn-hover-color: var(--cm-ink);
+  --bs-btn-hover-bg: var(--tint, #fff);
+  --bs-btn-hover-border-color: var(--cm-ink);
+  --bs-btn-active-color: var(--cm-ink);
+  --bs-btn-active-bg: var(--tint, #fff);
+  --bs-btn-active-border-color: var(--cm-ink);
+  --bs-btn-focus-shadow-rgb: 43, 210, 188;
+}
+.hm-model {
+  --bs-btn-padding-x: 1.15rem;
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-font-size: 0.8rem;
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-width: 2px;
+  --bs-btn-border-radius: 12px;
+  --bs-btn-border-color: var(--cm-ink);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hm-model:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--cm-ink); }
+.hm-model.btn-ink:hover { box-shadow: 4px 4px 0 var(--clr-primary); }
+
+/* ---------- Marquee ---------- */
+.hm-marquee-wrap { overflow: hidden; padding: 1.25rem 0; }
+.hm-marquee { margin: 0 -2%; transform: rotate(-1.6deg); }
+.hm-marquee-track { flex-shrink: 0; min-width: 100%; padding: 1rem 0; animation: hm-marquee 32s linear infinite; }
+.hm-marquee-track span {
+  flex-shrink: 0;
+  padding-right: 1.25rem;
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.35rem);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.hm-marquee-track i { padding-left: 1.25rem; font-style: normal; color: var(--clr-primary); }
+@keyframes hm-marquee { to { transform: translateX(-100%); } }
+
+/* ---------- Custom + gift panels ---------- */
+.hm-panel { overflow: hidden; padding: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); border: 2px solid var(--cm-ink); border-radius: 28px; }
+.hm-panel .hm-h2 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.25rem); }
+/* the text column must be allowed to shrink below its no-wrap button, or overflow:hidden crops it on phones */
+.hm-panel > .flex-grow-1 { min-width: 0; }
+.hm-panel-custom { background: var(--cm-teal-50); }
+.hm-panel-gift .hm-eyebrow { color: #fff; }
+.hm-panel-gift .hm-sub { color: rgba(255, 255, 255, 0.9); }
+.hm-steps { counter-reset: hm-step; font-size: 0.93rem; }
+.hm-steps li::before {
+  counter-increment: hm-step;
+  content: counter(hm-step);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--cm-ink);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.hm-polaroid {
+  flex: 0 0 auto;
+  width: 160px;
+  padding: 8px 8px 12px;
+  border: 2px solid var(--cm-ink);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 5px 5px 0 var(--cm-ink);
+  transform: rotate(4deg);
+}
+.hm-panel-gift .hm-polaroid { transform: rotate(-4deg); }
+.hm-polaroid img { width: 100%; aspect-ratio: 1 / 1.15; object-fit: cover; border-radius: 10px; }
+.hm-polaroid figcaption { margin-top: 0.45rem; font-family: var(--font-accent); font-size: 0.95rem; text-align: center; color: var(--cm-ink); }
+
+/* ---------- Why buy ---------- */
+.hm-why-item { padding: 1.5rem 1.25rem; border: 2px solid var(--cm-ink); border-radius: 20px; background: #fff; }
+.hm-why-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.1rem;
+  border: 2px solid var(--cm-ink);
+  border-radius: 14px;
+  background: var(--tint);
+  box-shadow: 3px 3px 0 var(--cm-ink);
+}
+.hm-why-title { font-size: 1.05rem; }
+.hm-why-text { font-size: 0.87rem; line-height: 1.55; color: var(--cm-muted); }
+.hm-why-text a { color: var(--cm-ink); font-weight: 700; }
+.hm-why-text a:hover { color: var(--clr-secondary); }
+
+/* ---------- FAQ (react-bootstrap Accordion, restyled through its variables) ---------- */
+.hm-faq {
+  --bs-accordion-border-width: 0;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-bg: #fff;
+  --bs-accordion-active-color: var(--cm-ink);
+  --bs-accordion-btn-padding-x: 1.35rem;
+  --bs-accordion-btn-padding-y: 1.15rem;
+  --bs-accordion-body-padding-x: 1.35rem;
+  --bs-accordion-body-padding-y: 1.25rem;
+}
+.hm-faq .accordion-item { overflow: hidden; border: 2px solid var(--cm-ink) !important; border-radius: 16px !important; transition: box-shadow 0.2s ease; }
+.hm-faq .accordion-item:has(.accordion-button:not(.collapsed)) { box-shadow: 5px 5px 0 var(--clr-primary); }
+/* index.css paints every accordion header with !important colours; restore plain white here */
+.hm-faq .accordion-button,
+.hm-faq .accordion-button:not(.collapsed) { color: var(--cm-ink); background-color: #fff !important; box-shadow: none; font-size: 1rem; font-weight: 700; }
+.hm-faq .accordion-button:focus-visible { outline: 3px solid var(--clr-primary); outline-offset: -3px; }
+.hm-faq .accordion-body { padding-top: 0; font-size: 0.95rem; line-height: 1.7; color: var(--cm-muted); }
+.hm-faq .accordion-body a { color: var(--cm-ink); font-weight: 700; }
+
+/* ---------- Final call to action ---------- */
+.hm-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.75rem, 2rem + 4vw, 5rem) clamp(1.25rem, 1rem + 3vw, 4rem);
+  border-radius: 32px;
+  background: radial-gradient(rgba(255, 255, 255, 0.09) 1.2px, transparent 1.2px) 0 0 / 22px 22px, var(--cm-ink);
+}
+.hm-cta::before,
+.hm-cta::after {
+  content: '';
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  opacity: 0.35;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hm-cta::before { top: -140px; left: -120px; background: var(--clr-primary); }
+.hm-cta::after { right: -120px; bottom: -160px; background: var(--clr-secondary); }
+.hm-cta > * { position: relative; z-index: 1; }
+.hm-cta-title { font-size: clamp(2.1rem, 1.2rem + 4vw, 4.25rem); line-height: 1; letter-spacing: -0.04em; }
+.hm-cta-text { max-width: 34rem; font-size: 1.05rem; color: rgba(255, 255, 255, 0.72); }
+
+/* ---------- Breakpoints ---------- */
+@media (min-width: 992px) {
+  .hm-faq-side { position: sticky; top: 140px; }
+}
+
+@media (min-width: 1200px) {
+  .hm-polaroid { width: 180px; }
+}
+
+@media (max-width: 1199.98px) {
+  /* style cards scroll sideways: room for the hover lift, and snap to cards */
+  .hm-styles { padding-bottom: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hm-styles::-webkit-scrollbar { display: none; }
+  .hm-styles > * { scroll-snap-align: start; }
+}
+
+@media (max-width: 767.98px) {
+  .hm-stats > .hm-stat { padding: 1.1rem; }
+  .hm-stats > .hm-stat:nth-child(3) { border-left: 0; }
+  .hm-stats > .hm-stat:nth-child(n + 3) { border-top: 2px solid var(--cm-ink); }
+  /* why-buy items turn into icon + text rows */
+  .hm-why-item { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 1rem; align-items: start; padding: 1.1rem; }
+  .hm-why-icon { grid-row: span 2; margin: 0; }
+}
+
+@media (max-width: 575.98px) {
+  .hm-eyebrow { letter-spacing: 0.12em; }
+  .hm-perk-icon { width: 36px; height: 36px; border-radius: 10px; }
+  .hm-perk-title { font-size: 0.82rem; }
+  .hm-perk-text { font-size: 0.74rem; }
+  .hm-hero-visual { padding: 14px 6px 22px 0; }
+  .hm-hero-frame { border-radius: 18px; box-shadow: 6px 6px 0 var(--cm-ink); }
+  .hm-sticker-price { left: -6px; width: 82px; height: 82px; }
+  .hm-sticker-price strong { font-size: 1.25rem; }
+  .hm-sticker-price small { font-size: 0.6rem; }
+  .hm-sticker-tag { right: 16px; padding: 0.45rem 0.8rem; font-size: 0.78rem; }
+  /* smaller collection rail */
+  .hm { --cats-overlap: 25px; }
+  .hm-cats { padding: 5px; box-shadow: 3px 3px 0 var(--cm-ink); }
+  .hm-cat { gap: 0.45rem; padding: 0.2rem 0.85rem 0.2rem 0.2rem; font-size: 0.8rem; }
+  .hm-cat-thumb { width: 30px; height: 30px; }
+  .hm-model { --bs-btn-padding-x: 0.85rem; --bs-btn-padding-y: 0.65rem; --bs-btn-font-size: 0.72rem; }
+  /* phones: eight popular models plus "All models" */
+  .hm-models li:nth-child(n + 9):not(:last-child) { display: none; }
+}
+
+/* small phones (320–400px): roomier panels, and panel buttons may wrap instead of being cropped */
+@media (max-width: 399.98px) {
+  .hm-panel { padding: 1.5rem 1.25rem; border-radius: 22px; }
+  .hm-panel .btn { --bs-btn-padding-x: 1rem; --bs-btn-font-size: 0.92rem; white-space: normal; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-marquee-track { animation: none; }
+}

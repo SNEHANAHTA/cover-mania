@@ -1,0 +1,41 @@
+/* Account dashboard. Order card, tracker, avatar and tab styles live in index.css
+   ("CART / ACCOUNT"); this file holds what used to be inline styles.
+   Rules are scoped to .account-page so they win over index.css whatever the load order. */
+
+.account-page {
+  background: var(--clr-light);
+  min-height: 80vh;
+}
+
+.account-page .account-profile-card {
+  max-width: 600px;
+  --sh: 8px; /* .brut-shadow offset */
+}
+
+.account-page .account-form-label {
+  font-size: 0.85rem;
+}
+
+/* Status badge colours: the modifier is the status in kebab case (see OrderCard).
+   Unknown statuses keep the light default. */
+.account-page .order-status-badge { background-color: var(--clr-light); }
+.account-page .order-status-badge.is-processing { background-color: var(--clr-accent); }
+.account-page .order-status-badge.is-shipped,
+.account-page .order-status-badge.is-out-for-delivery { background-color: var(--clr-primary); }
+.account-page .order-status-badge.is-delivered { background-color: #8CFFA0; }
+.account-page .order-status-badge.is-cancelled { background-color: var(--clr-secondary); }
+
+/* Courier and tracking number under an order's progress line */
+.account-page .order-tracking {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 2px dashed var(--clr-dark);
+  border-radius: 8px;
+  background: var(--clr-light);
+  font-weight: 600;
+}
+
+.account-page .order-tracking svg { flex-shrink: 0; margin-top: 1px; }
+.account-page .order-tracking a { color: inherit; font-weight: 800; }

@@ -1,0 +1,157 @@
+/* ==========================================================================
+   SHOP PAGE
+   Desktop: sticky filter sidebar + grid. Phones/tablets: sticky pill bar that opens
+   a bottom sheet. Layout, spacing and type come from Bootstrap classes in the
+   components; this file holds only what Bootstrap has no class for.
+   ========================================================================== */
+
+.shop-page { padding: 1.25rem 0 4rem; background: #fff; color: var(--cm-ink); }
+
+/* ---------- Heading ---------- */
+/* Bootstrap declares these on the inner .breadcrumb list, so override them there */
+.shop-crumbs .breadcrumb {
+  --bs-breadcrumb-margin-bottom: 0.4rem;
+  --bs-breadcrumb-font-size: 0.78rem;
+  --bs-breadcrumb-divider-color: var(--cm-muted);
+  --bs-breadcrumb-item-active-color: var(--cm-ink);
+}
+.shop-crumbs a { color: var(--cm-muted); text-decoration: none; }
+.shop-crumbs a:hover { color: var(--cm-ink); text-decoration: underline; }
+
+.shop-heading { font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.15rem); letter-spacing: -0.03em; line-height: 1.15; }
+.shop-fit-icon { width: 20px; height: 20px; place-items: center; flex-shrink: 0; }
+
+/* ---------- Sidebar (desktop) ---------- */
+.shop-side {
+  position: sticky;
+  top: calc(var(--cm-nav-h-lg) + 16px);
+  max-height: calc(100vh - var(--cm-nav-h-lg) - 32px);
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cm-line-strong) transparent;
+}
+.shop-side-head { padding-bottom: 0.9rem; border-bottom: 1px solid var(--cm-line); }
+.shop-side-title { font-size: 0.82rem; letter-spacing: 0.1em; }
+
+/* ---------- Filter groups (sidebar + sheet) ---------- */
+.filter-group { padding: 1rem 0; border-bottom: 1px solid var(--cm-line); }
+.filter-group:last-child { border-bottom: 0; }
+.filter-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cm-ink);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-align: left;
+  text-transform: uppercase;
+}
+button.filter-group-head svg { flex-shrink: 0; color: var(--cm-muted); }
+.filter-group-value { margin-left: 0.5rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--clr-secondary); }
+.filter-sublabel {
+  margin: 1rem 0 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cm-muted);
+}
+.filter-note { font-size: 0.76rem; line-height: 1.5; }
+.filter-chip-meta { font-size: 0.72rem; color: var(--cm-muted); }
+.btn-chip.active .filter-chip-meta { color: rgba(255, 255, 255, 0.7); }
+
+/* ---------- Toolbar (desktop) ---------- */
+.shop-toolbar { margin-bottom: 1.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--cm-line); }
+.shop-sort-select {
+  width: auto;
+  height: 40px;
+  border-color: var(--cm-line-strong);
+  border-radius: 10px;
+  color: var(--cm-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.shop-sort-select:hover { border-color: var(--cm-ink); }
+.shop-sort-select:focus { border-color: var(--cm-ink); box-shadow: 0 0 0 0.2rem rgba(11, 11, 15, 0.12); }
+
+/* ---------- Pill bar (phones/tablets) ---------- */
+.shop-bar {
+  position: sticky;
+  top: var(--cm-nav-h);
+  z-index: 30;
+  /* bleed past the container padding so the bar spans the screen (the row's negative
+     margins already cancel the column padding, so half a gutter is the whole distance) */
+  margin: 0 calc(var(--bs-gutter-x, 1.5rem) * -0.5) 1rem;
+  padding: 0.6rem calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+  background: #fff;
+  border-bottom: 1px solid var(--cm-line);
+}
+.shop-bar-scroll { overflow-x: auto; scrollbar-width: none; }
+.shop-bar-scroll::-webkit-scrollbar { display: none; }
+.shop-bar .btn-soft {
+  --bs-btn-padding-y: 0;
+  /* no hover colour on touch screens, where hover "sticks" after a tap */
+  --bs-btn-hover-bg: var(--cm-soft);
+  --bs-btn-hover-color: var(--cm-ink);
+  height: 36px;
+  white-space: nowrap;
+}
+.shop-bar .btn-soft.active { --bs-btn-hover-bg: var(--cm-ink); --bs-btn-hover-color: #fff; }
+.shop-bar .badge { --bs-badge-font-size: 0.68rem; --bs-badge-padding-x: 0.45em; }
+
+/* ---------- Bottom sheet (phones/tablets) ---------- */
+.shop-sheet.offcanvas-bottom { height: auto; max-height: 85vh; border: 0; border-radius: 20px 20px 0 0; }
+.shop-sheet .offcanvas-header { padding: 1.1rem 1.25rem 0.5rem; }
+.shop-sheet .offcanvas-body { padding: 0 1.25rem 0.75rem; }
+.shop-sheet-foot { padding: 0.85rem 1.25rem calc(0.85rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--cm-line); }
+.shop-sheet-foot .btn {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-font-size: 0.92rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: 12px;
+}
+.sort-list {
+  --bs-list-group-item-padding-y: 0.95rem;
+  --bs-list-group-active-bg: transparent;
+  --bs-list-group-active-color: var(--cm-ink);
+  --bs-list-group-active-border-color: var(--bs-list-group-border-color);
+  --bs-list-group-action-hover-bg: transparent;
+  --bs-list-group-action-active-bg: var(--cm-soft);
+}
+.sort-list .active { font-weight: 600; }
+
+/* ---------- Loading skeleton & messages ---------- */
+.shop-skeleton { pointer-events: none; }
+.shop-shimmer {
+  background: linear-gradient(90deg, #efeee9 25%, #f7f6f3 50%, #efeee9 75%);
+  background-size: 200% 100%;
+  animation: shop-shimmer 1.3s linear infinite;
+}
+.shop-skeleton-line { height: 0.8rem; margin-bottom: 0.6rem; border-radius: 6px; }
+@keyframes shop-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.shop-message { max-width: 460px; border: 1px dashed var(--cm-line-strong); border-radius: 18px; }
+.shop-message-icon { width: 52px; height: 52px; place-items: center; background: var(--cm-soft); }
+
+@media (min-width: 992px) {
+  .shop-page { padding-top: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-shimmer { animation: none; }
+}

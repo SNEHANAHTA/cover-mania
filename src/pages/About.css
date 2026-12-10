@@ -1,0 +1,55 @@
+/* About page. The section styles (.about-hero-card, .about-stats-band, ...) live in
+   index.css under "ABOUT PAGE"; this file holds what used to be inline styles.
+   Rules are scoped to .about-page so they win over index.css whatever the load order. */
+
+.about-page {
+  background-color: var(--clr-dark);
+}
+
+.about-page .about-hero-bg {
+  background-image: radial-gradient(var(--clr-gray-dark) 2px, transparent 2px);
+  background-size: 30px 30px;
+}
+
+/* Yellow text: theme.css has .text-teal and .text-pink but no yellow */
+.about-page .text-sun {
+  color: var(--clr-accent);
+}
+
+.about-page .about-roots-tagline {
+  font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+}
+
+.about-page .about-why-star {
+  top: 1rem;
+  right: 10%;
+}
+
+/* Card accent colour, read by the feature and mission/vision cards below */
+.about-page .is-teal { --about-tone: var(--clr-primary); }
+.about-page .is-pink { --about-tone: var(--clr-secondary); }
+.about-page .is-sun { --about-tone: var(--clr-accent); }
+
+.about-page .about-feature-card {
+  border-color: var(--about-tone);
+}
+
+.about-page .about-feature-icon {
+  color: var(--about-tone);
+}
+
+.about-page .about-feature-title {
+  font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+}
+
+.about-page .about-feature-text {
+  font-size: clamp(0.85rem, 3.4vw, 0.9rem);
+}
+
+.about-page .about-mv-card {
+  border-top-color: var(--about-tone);
+}
+
+.about-page .about-mv-card h4 {
+  color: var(--about-tone);
+}

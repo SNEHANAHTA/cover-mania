@@ -1,0 +1,167 @@
+/* ==========================================================================
+   STOREFRONT THEME
+   Brand tokens, colour utilities and custom Bootstrap button variants shared by
+   Home, Shop and the product card. Loaded right after Bootstrap (see main.jsx).
+
+   Buttons use Bootstrap 5.3's CSS-variable API, so <Button variant="ink"> gets
+   hover, active, focus and disabled states from Bootstrap itself. (The stock
+   btn-dark / btn-outline-dark are restyled site-wide in index.css, hence the
+   custom names.)
+   ========================================================================== */
+
+:root {
+  --cm-ink: #0b0b0f;
+  --cm-ink-hover: #26262d;
+  --cm-muted: #62626e;
+  --cm-line: #ebe9e4;
+  --cm-line-strong: #d9d6cf;
+  --cm-soft: #f2f1ed;
+  --cm-tile: #f4f3ef;
+  --cm-cream: #f7f1e8;
+  --cm-paper: #f3f2ee;
+  --cm-teal-50: #dcf7f2;
+  --cm-pink-50: #ffe4ec;
+  --cm-sun-50: #fff0c7;
+  --cm-lilac-50: #ece6ff;
+  --cm-sky-50: #dff0ff;
+  /* sticky navbar height: phones/tablets, desktop */
+  --cm-nav-h: 66px;
+  --cm-nav-h-lg: 122px;
+}
+
+/* ---------- Colour utilities (same shape as Bootstrap's bg-* / text-*) ---------- */
+.bg-ink { background-color: var(--cm-ink) !important; }
+.bg-pink { background-color: var(--clr-secondary) !important; }
+.bg-teal { background-color: var(--clr-primary) !important; }
+.bg-sun { background-color: var(--clr-accent) !important; }
+.bg-cream { background-color: var(--cm-cream) !important; }
+.bg-paper { background-color: var(--cm-paper) !important; }
+.text-ink { color: var(--cm-ink) !important; }
+.text-pink { color: var(--clr-secondary) !important; }
+.text-teal { color: var(--clr-primary) !important; }
+.text-muted-cm { color: var(--cm-muted) !important; }
+
+/* ---------- Button variants ---------- */
+.btn-ink {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--cm-ink);
+  --bs-btn-border-color: var(--cm-ink);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cm-ink-hover);
+  --bs-btn-hover-border-color: var(--cm-ink-hover);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cm-ink);
+  --bs-btn-active-border-color: var(--cm-ink);
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: var(--cm-ink);
+  --bs-btn-disabled-border-color: var(--cm-ink);
+  --bs-btn-focus-shadow-rgb: 43, 210, 188;
+}
+
+.btn-ink-outline {
+  --bs-btn-color: var(--cm-ink);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--cm-ink);
+  --bs-btn-hover-color: var(--cm-ink);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: var(--cm-ink);
+  --bs-btn-active-color: var(--cm-ink);
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-border-color: var(--cm-ink);
+  --bs-btn-focus-shadow-rgb: 43, 210, 188;
+}
+
+.btn-pink {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--clr-secondary);
+  --bs-btn-border-color: var(--clr-secondary);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #f23d6d;
+  --bs-btn-hover-border-color: #f23d6d;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--clr-secondary);
+  --bs-btn-active-border-color: var(--clr-secondary);
+  --bs-btn-focus-shadow-rgb: 255, 74, 122;
+}
+
+.btn-sun {
+  --bs-btn-color: var(--cm-ink);
+  --bs-btn-bg: var(--clr-accent);
+  --bs-btn-border-color: var(--clr-accent);
+  --bs-btn-hover-color: var(--cm-ink);
+  --bs-btn-hover-bg: #ffb810;
+  --bs-btn-hover-border-color: #ffb810;
+  --bs-btn-active-color: var(--cm-ink);
+  --bs-btn-active-bg: var(--clr-accent);
+  --bs-btn-active-border-color: var(--clr-accent);
+  --bs-btn-focus-shadow-rgb: 255, 193, 48;
+}
+
+/* Filter options: white box that turns ink when selected (.active) */
+.btn-chip {
+  --bs-btn-padding-x: 0.75rem;
+  --bs-btn-padding-y: 0.45rem;
+  --bs-btn-font-size: 0.82rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-line-height: 1.35;
+  --bs-btn-border-radius: 8px;
+  --bs-btn-color: var(--cm-ink);
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: var(--cm-line-strong);
+  --bs-btn-hover-color: var(--cm-ink);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: var(--cm-ink);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cm-ink);
+  --bs-btn-active-border-color: var(--cm-ink);
+  --bs-btn-disabled-color: var(--cm-ink);
+  --bs-btn-disabled-bg: #fff;
+  --bs-btn-disabled-border-color: var(--cm-line-strong);
+  --bs-btn-disabled-opacity: 0.4;
+  --bs-btn-focus-shadow-rgb: 11, 11, 15;
+}
+
+/* Soft grey pill (phone filter bar, active-filter chips) that turns ink when on */
+.btn-soft {
+  --bs-btn-padding-x: 0.9rem;
+  --bs-btn-padding-y: 0.4rem;
+  --bs-btn-font-size: 0.84rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-border-radius: 999px;
+  --bs-btn-border-width: 0;
+  --bs-btn-color: var(--cm-ink);
+  --bs-btn-bg: var(--cm-soft);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--cm-ink);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--cm-ink);
+  --bs-btn-focus-shadow-rgb: 11, 11, 15;
+}
+
+/* The brand's "lifted sticker" look: 2px ink outline + small offset shadow.
+   Combine with a colour variant: <Button variant="pink" className="btn-offset">.
+   Declared after the variants so its border colours win. */
+.btn-offset {
+  --btn-offset-color: var(--cm-ink);
+  --bs-btn-padding-x: 1.6rem;
+  --bs-btn-padding-y: 0.8rem;
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-width: 2px;
+  --bs-btn-border-radius: 12px;
+  --bs-btn-border-color: var(--cm-ink);
+  --bs-btn-hover-border-color: var(--cm-ink);
+  --bs-btn-active-border-color: var(--cm-ink);
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--btn-offset-color);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.btn-offset:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--btn-offset-color); }
+.btn-offset:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--btn-offset-color); }
+.btn-offset.btn-ink,
+.on-dark .btn-offset { --btn-offset-color: var(--clr-primary); }
+.btn-offset .btn-arrow { transition: transform 0.18s ease; }
+.btn-offset:hover .btn-arrow { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-offset, .btn-offset:hover, .btn-offset:active { transform: none; transition: none; }
+}
